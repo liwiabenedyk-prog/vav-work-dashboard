@@ -1,56 +1,39 @@
 <!doctype html>
-<html lang="nl">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#101820"><title>VAV Work Dashboard</title>
+<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101820"><title>VAV Work Dashboard</title>
 <style>
-:root{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#fff;background:#101820}
-*{box-sizing:border-box}
+:root{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#fff;background:#101820}*{box-sizing:border-box}
 body{margin:0;min-height:100vh;overflow:hidden;background:linear-gradient(120deg,rgba(5,15,23,.78),rgba(7,18,26,.42)),url('./vav-bg.jpg') center/cover fixed,linear-gradient(120deg,#142c3b,#101820)}
 body:after{content:"";position:fixed;inset:0;background:linear-gradient(0deg,rgba(4,11,17,.75),rgba(4,11,17,.12) 65%);pointer-events:none}
-main{position:relative;z-index:1;min-height:100vh;padding:4.2vh 4vw;display:flex;flex-direction:column;justify-content:space-between}
-header{display:flex;justify-content:space-between;align-items:flex-start}
-.brand{font-size:clamp(18px,2vw,30px);font-weight:750;letter-spacing:.16em}
-.sub{color:#d2e0e7;font-size:clamp(11px,1vw,15px);letter-spacing:.22em;margin-top:8px}
-.clock{text-align:right;text-shadow:0 3px 25px #000}
-.time{font-size:clamp(62px,9vw,132px);font-weight:650;letter-spacing:-.055em;line-height:.95;font-variant-numeric:tabular-nums}
-.date{font-size:clamp(17px,2vw,27px);color:#e2edf2;margin-top:12px;text-transform:capitalize}
-.bottom{display:grid;grid-template-columns:1.15fr .85fr;gap:22px;align-items:end}
-.panel{background:rgba(8,19,27,.62);border:1px solid rgba(255,255,255,.19);border-radius:24px;padding:24px 28px;backdrop-filter:blur(16px);box-shadow:0 18px 60px #0003}
-.eyebrow{font-size:12px;letter-spacing:.2em;color:#a9c1ce;font-weight:700}
-.radio-title{font-size:clamp(23px,3vw,40px);font-weight:650;margin:10px 0 18px}
-.stations{display:flex;gap:10px;flex-wrap:wrap}
-.station{border:1px solid #ffffff3b;background:#ffffff12;color:white;border-radius:999px;padding:12px 19px;font-size:clamp(13px,1.1vw,17px);cursor:pointer}
-.station.active{background:#fff;color:#10212c}
-.controls{display:flex;align-items:center;gap:14px;margin-top:18px}
-.play{background:#fff;color:#10212c;border:0;border-radius:50px;padding:13px 25px;font-weight:700;font-size:16px;cursor:pointer}
-.volume{width:125px;accent-color:white}
-.status{color:#c3d3dc;font-size:13px}
-.note{font-size:13px;color:#c5d5dd;line-height:1.5}
-.footer{display:flex;justify-content:space-between;color:#d4e0e6aa;font-size:12px;letter-spacing:.12em;margin-top:18px}
-@media(max-width:700px){body{overflow:auto}main{min-height:100vh;padding:26px 18px}.bottom{grid-template-columns:1fr}.clock .time{font-size:64px}.panel{padding:20px}.footer{gap:10px;flex-direction:column}}
-</style></head>
-<body><main>
+main{position:relative;z-index:1;min-height:100vh;padding:3.5vh 4vw;display:flex;flex-direction:column;justify-content:space-between}
+header{display:flex;justify-content:space-between;align-items:flex-start}.brand{font-size:clamp(18px,2vw,30px);font-weight:750;letter-spacing:.16em}.sub{color:#d2e0e7;font-size:clamp(11px,1vw,15px);letter-spacing:.22em;margin-top:8px}
+.clock{text-align:right;text-shadow:0 3px 25px #000}.time{font-size:clamp(62px,9vw,132px);font-weight:650;letter-spacing:-.055em;line-height:.95;font-variant-numeric:tabular-nums}.date{font-size:clamp(17px,2vw,27px);color:#e2edf2;margin-top:12px;text-transform:capitalize}
+.bottom{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:stretch}.panel{background:rgba(8,19,27,.68);border:1px solid rgba(255,255,255,.19);border-radius:24px;padding:22px 25px;backdrop-filter:blur(16px);box-shadow:0 18px 60px #0003;min-width:0}
+.eyebrow{font-size:12px;letter-spacing:.2em;color:#a9c1ce;font-weight:700}.radio-title{font-size:clamp(23px,2.6vw,38px);font-weight:650;margin:10px 0 18px}
+.stations{display:flex;gap:9px;flex-wrap:wrap}.station{border:1px solid #ffffff3b;background:#ffffff12;color:white;border-radius:999px;padding:10px 16px;font-size:clamp(13px,1vw,16px);cursor:pointer}.station.active{background:#fff;color:#10212c}
+.controls{display:flex;align-items:center;gap:12px;margin-top:17px;flex-wrap:wrap}.play{background:#fff;color:#10212c;border:0;border-radius:50px;padding:12px 22px;font-weight:700;font-size:15px;cursor:pointer}.volume{width:110px;accent-color:white}.status{color:#c3d3dc;font-size:12px}
+.weather-top{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin:9px 0 12px}.temp{font-size:clamp(48px,5.4vw,76px);font-weight:650;letter-spacing:-.06em;line-height:1}.weather-desc{font-size:clamp(16px,1.4vw,21px);color:#e4edf1;margin-top:5px}.weather-icon{font-size:clamp(42px,4vw,60px)}
+.weather-meta{display:flex;gap:18px;flex-wrap:wrap;color:#d9e5ea;font-size:clamp(12px,1vw,15px);margin:12px 0}.weather-meta span{white-space:nowrap}.forecast{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}.hour{background:#ffffff10;border-radius:13px;padding:10px 8px;text-align:center}.hour-time{font-size:12px;color:#c3d3dc}.hour-icon{font-size:20px;margin:4px 0}.hour-temp{font-size:17px;font-weight:650}.hour-rain{font-size:11px;color:#b9d8e8;margin-top:3px}.day-range{color:#d5e2e8;font-size:13px;margin-top:12px}.weather-error{color:#d5e2e8;font-size:13px;margin-top:12px}
+.footer{display:flex;justify-content:space-between;color:#d4e0e6aa;font-size:12px;letter-spacing:.12em;margin-top:14px}
+@media(max-width:850px){body{overflow:auto}main{min-height:100vh;padding:24px 18px;gap:28px}.bottom{grid-template-columns:1fr}.clock .time{font-size:64px}.panel{padding:20px}.footer{gap:10px;flex-direction:column}}
+</style></head><body><main>
 <header><div><div class="brand">VAV</div><div class="sub">WERK • INFORMATIE • MUZIEK</div></div><div class="clock"><div class="time" id="time">--:--:--</div><div class="date" id="date">Datum laden…</div></div></header>
 <section class="bottom">
-<div class="panel"><div class="eyebrow">MUZIEK OP DE WERKVLOER</div><div class="radio-title" id="stationName">Sky Radio</div>
-<div class="stations">
-<button class="station active" data-name="Sky Radio" data-url="https://www.mp3streams.nl/zender/skyradio/stream/8-mp3-128">Sky Radio</button>
-<button class="station" data-name="Radio 538" data-url="https://playerservices.streamtheworld.com/api/livestream-redirect/RADIO538.mp3">538</button>
-<button class="station" data-name="Qmusic" data-url="https://stream.qmusic.nl/qmusic/mp3">Qmusic</button>
-<button class="station" data-name="Radio 10" data-url="https://playerservices.streamtheworld.com/api/livestream-redirect/RADIO10.mp3">Radio 10</button>
+<div class="panel"><div class="eyebrow">MUZIEK OP DE WERKVLOER</div><div class="radio-title" id="stationName">Sky Radio</div><div class="stations">
+<button class="station active" data-name="Sky Radio" data-url="https://www.mp3streams.nl/zender/skyradio/stream/8-mp3-128">Sky Radio</button><button class="station" data-name="Radio 538" data-url="https://playerservices.streamtheworld.com/api/livestream-redirect/RADIO538.mp3">538</button><button class="station" data-name="Qmusic" data-url="https://stream.qmusic.nl/qmusic/mp3">Qmusic</button><button class="station" data-name="Radio 10" data-url="https://playerservices.streamtheworld.com/api/livestream-redirect/RADIO10.mp3">Radio 10</button>
 </div><div class="controls"><button class="play" id="play">▶ Afspelen</button><span class="status" id="status">Kies een zender en druk op afspelen</span><input class="volume" id="volume" type="range" min="0" max="1" step=".05" value=".75" aria-label="Volume"></div><audio id="audio" preload="none"></audio></div>
-<div class="panel"><div class="eyebrow">VAV WORK DASHBOARD</div><div class="radio-title">Welkom bij VAV</div><div class="note">Een centraal scherm voor de werkvloer. De klok en datum worden automatisch bijgewerkt. Meer informatie volgt in de volgende versie.</div></div>
-</section>
-<div class="footer"><span>VAV WORK DASHBOARD</span><span id="greeting">FIJNE WERKDAG</span></div>
+<div class="panel"><div class="eyebrow">HET WEER • RIJNSBURG</div><div class="weather-top"><div><div class="temp" id="temperature">--°</div><div class="weather-desc" id="weatherDesc">Weer laden…</div></div><div class="weather-icon" id="weatherIcon">🌤️</div></div>
+<div class="weather-meta"><span id="feels">Gevoel: --°</span><span id="rain">Neerslag: -- mm</span><span id="wind">Wind: -- km/u</span></div><div class="eyebrow">KOMENDE UREN</div><div class="forecast" id="forecast"><div class="hour">Laden…</div></div><div class="day-range" id="dayRange">Vandaag: min --° / max --°</div><div class="weather-error" id="weatherUpdated">Weergegevens worden bijgewerkt.</div></div>
+</section><div class="footer"><span>VAV WORK DASHBOARD</span><span id="greeting">FIJNE WERKDAG</span></div>
 </main><script>
 const time=document.getElementById('time'),date=document.getElementById('date');
-function tick(){const d=new Date();time.textContent=new Intl.DateTimeFormat('nl-NL',{hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).format(d);date.textContent=new Intl.DateTimeFormat('nl-NL',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(d);const h=d.getHours();document.getElementById('greeting').textContent=h<12?'GOEDEMORGEN':h<18?'GOEDEMIDDAG':'GOEDE AVOND'}
-tick();setInterval(tick,1000);
+function tick(){const d=new Date();time.textContent=new Intl.DateTimeFormat('nl-NL',{hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).format(d);date.textContent=new Intl.DateTimeFormat('nl-NL',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(d);const h=d.getHours();document.getElementById('greeting').textContent=h<12?'GOEDEMORGEN':h<18?'GOEDEMIDDAG':'GOEDE AVOND'}tick();setInterval(tick,1000);
 const audio=document.getElementById('audio'),play=document.getElementById('play'),status=document.getElementById('status'),name=document.getElementById('stationName');let selected=document.querySelector('.station.active');
 function choose(btn){selected=btn;document.querySelectorAll('.station').forEach(b=>b.classList.toggle('active',b===btn));name.textContent=btn.dataset.name;audio.pause();audio.src=btn.dataset.url;play.textContent='▶ Afspelen';status.textContent='Geselecteerd: '+btn.dataset.name}
 document.querySelectorAll('.station').forEach(b=>b.addEventListener('click',()=>choose(b)));
 play.addEventListener('click',async()=>{if(audio.paused){if(!audio.src)audio.src=selected.dataset.url;try{await audio.play();play.textContent='Ⅱ Pauzeren';status.textContent='Speelt: '+selected.dataset.name}catch(e){status.textContent='Afspelen niet gelukt. Controleer de internetverbinding.'}}else{audio.pause();play.textContent='▶ Afspelen';status.textContent='Gepauzeerd'}});
-document.getElementById('volume').addEventListener('input',e=>audio.volume=Number(e.target.value));audio.volume=.75;
-audio.addEventListener('error',()=>{status.textContent='Deze stream is niet beschikbaar. Kies een andere zender.';play.textContent='▶ Afspelen'});
+document.getElementById('volume').addEventListener('input',e=>audio.volume=Number(e.target.value));audio.volume=.75;audio.addEventListener('error',()=>{status.textContent='Deze stream is niet beschikbaar. Kies een andere zender.';play.textContent='▶ Afspelen'});
+const weatherUrl='https://api.open-meteo.com/v1/forecast?latitude=52.19&longitude=4.44&current=temperature_2m,apparent_temperature,precipitation,weather_code,wind_speed_10m&hourly=temperature_2m,precipitation_probability,weather_code&daily=temperature_2m_max,temperature_2m_min&forecast_days=1&timezone=Europe%2FAmsterdam';
+function weatherInfo(c){if(c===0)return['Zonnig','☀️'];if([1,2].includes(c))return['Licht bewolkt','🌤️'];if(c===3)return['Bewolkt','☁️'];if([45,48].includes(c))return['Mistig','🌫️'];if([51,53,55,56,57].includes(c))return['Motregen','🌦️'];if([61,63,65,66,67,80,81,82].includes(c))return['Regen','🌧️'];if([71,73,75,77,85,86].includes(c))return['Sneeuw','🌨️'];if([95,96,99].includes(c))return['Onweer','⛈️'];return['Wisselend','🌤️']}
+async function loadWeather(){try{const r=await fetch(weatherUrl);if(!r.ok)throw Error();const d=await r.json(),c=d.current,w=weatherInfo(c.weather_code);document.getElementById('temperature').textContent=Math.round(c.temperature_2m)+'°';document.getElementById('weatherDesc').textContent=w[0];document.getElementById('weatherIcon').textContent=w[1];document.getElementById('feels').textContent='Gevoel: '+Math.round(c.apparent_temperature)+'°';document.getElementById('rain').textContent='Neerslag: '+Number(c.precipitation).toFixed(1)+' mm';document.getElementById('wind').textContent='Wind: '+Math.round(c.wind_speed_10m)+' km/u';document.getElementById('dayRange').textContent='Vandaag: min '+Math.round(d.daily.temperature_2m_min[0])+'° / max '+Math.round(d.daily.temperature_2m_max[0])+'°';let s=d.hourly.time.findIndex(t=>new Date(t).getTime()>=Date.now());if(s<0)s=0;let out='';for(let i=s;i<Math.min(s+4,d.hourly.time.length);i++){const w=weatherInfo(d.hourly.weather_code[i]);out+=`<div class="hour"><div class="hour-time">${new Intl.DateTimeFormat('nl-NL',{hour:'2-digit',minute:'2-digit'}).format(new Date(d.hourly.time[i]))}</div><div class="hour-icon">${w[1]}</div><div class="hour-temp">${Math.round(d.hourly.temperature_2m[i])}°</div><div class="hour-rain">Regen ${d.hourly.precipitation_probability[i]}%</div></div>`}document.getElementById('forecast').innerHTML=out;document.getElementById('weatherUpdated').textContent='Laatst bijgewerkt: '+new Intl.DateTimeFormat('nl-NL',{hour:'2-digit',minute:'2-digit'}).format(new Date())}catch(e){document.getElementById('weatherDesc').textContent='Weer tijdelijk niet beschikbaar';document.getElementById('weatherUpdated').textContent='Controleer de internetverbinding.'}}
+loadWeather();setInterval(loadWeather,900000);
 </script></body></html>
